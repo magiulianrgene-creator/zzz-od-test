@@ -1,0 +1,79 @@
+{
+  "repository": "Cora093/zzz-bagel-plugin",
+  "name": "遗留对局的离线画面判定",
+  "ref": "PR #283",
+  "baseline": "6b2b6d33d8acddbcb25b4495c7e21f5774d3ac92",
+  "tested_commit": "7bc54b1481776b77fff350de4b14a5430af0af55",
+  "platform": "Windows",
+  "python": "3.11.18",
+  "opencv": "4.13.0",
+  "mode": "offline / no game client or keyboard input",
+  "live_game": false,
+  "host_base": "0ceb9486f8d0c57d8ab8b6177e29f7a9f62a4809",
+  "host_patch": "151a994a7bf7ea2b0cfbdcc87b7f87baeb025762",
+  "host_pair": "OneDragon-Anything/ZenlessZoneZero-OneDragon#3270",
+  "host_test_tree": "a2d264f7a780b7c6ebaa1cca5870f992a01f02e3",
+  "evidence": "使用同一主仓恢复入口和四张公开档案图，分别调用两版 BagelFactory.create_world_recovery。仅识别，不执行操作。null 表示未接管。",
+  "inputs": [
+    "docs/materials/screens/pause_menu.webp",
+    "docs/materials/screens/exit_confirm.webp",
+    "docs/materials/screens/hud_spawn.webp",
+    "zzz-od-test/screens/战斗画面/默认.webp"
+  ],
+  "before": {
+    "pause_menu": {
+      "digest": "51e1affb98d76ed9295c437a2a5b48ad6c4e688094bb3fb22ee37a550e6886f0",
+      "scene": null
+    },
+    "exit_confirm": {
+      "digest": "ee294edeed6349ea1dac247a39d86221aa278009122f2ed1a4f128c1e14c9a43",
+      "scene": null
+    },
+    "hud_spawn": {
+      "digest": "ac70ad0cc98120f13ddae6c99d7bdd823cbfa3fbff78962a06ad1154e7c262eb",
+      "scene": null
+    },
+    "ordinary": {
+      "digest": "e539ede3374ee1dbf15027e543550d12176f7817b5866cd1d2874a45cae181a0",
+      "scene": null
+    }
+  },
+  "after": {
+    "pause_menu": {
+      "digest": "51e1affb98d76ed9295c437a2a5b48ad6c4e688094bb3fb22ee37a550e6886f0",
+      "scene": "PAUSE"
+    },
+    "exit_confirm": {
+      "digest": "ee294edeed6349ea1dac247a39d86221aa278009122f2ed1a4f128c1e14c9a43",
+      "scene": "LOSS"
+    },
+    "hud_spawn": {
+      "digest": "ac70ad0cc98120f13ddae6c99d7bdd823cbfa3fbff78962a06ad1154e7c262eb",
+      "scene": "HUD"
+    },
+    "ordinary": {
+      "digest": "e539ede3374ee1dbf15027e543550d12176f7817b5866cd1d2874a45cae181a0",
+      "scene": null
+    }
+  },
+  "controller_calls_in_identification": {
+    "before": 0,
+    "after": 0
+  },
+  "red": {
+    "failed": 6,
+    "passed": 39
+  },
+  "targeted": {
+    "passed": 229
+  },
+  "full_suite": {
+    "passed": 1157
+  },
+  "replay": {
+    "passed": 103,
+    "warning": 1
+  },
+  "command": "python -m pytest -q tests/test_world_recovery.py tests/test_enter_recovery.py",
+  "not_run": "离线流程使用模拟控制器，未启动游戏。画面对照只包含公开档案，私人回放未上传。"
+}

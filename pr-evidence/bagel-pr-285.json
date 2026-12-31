@@ -1,0 +1,66 @@
+{
+  "repository": "Cora093/zzz-bagel-plugin",
+  "name": "黑水基地小地图朝向",
+  "ref": "PR #285",
+  "baseline": "6b2b6d33d8acddbcb25b4495c7e21f5774d3ac92",
+  "tested_commit": "f04300e2714ac20b03e9dc3ba213a14308e0826d",
+  "platform": "Windows",
+  "python": "3.11.18",
+  "opencv": "4.13.0",
+  "mode": "offline / no game client or keyboard input",
+  "live_game": false,
+  "fixture": "minimap-1 / locate-00075",
+  "evidence": "定位样本的方向没有正式标注。对照展示 analyze() 的角度读数。图中箭头按 0° 指向右、90° 指向上绘制，不能当作实机走位结果。",
+  "dataset": {
+    "samples": 831,
+    "heading_samples_unchanged": 741,
+    "archive_samples_unchanged": 63,
+    "changed_heading_deg": [
+      {
+        "sample": "locate-00075",
+        "before": 320.333,
+        "after": 35.333
+      },
+      {
+        "sample": "locate-00080",
+        "before": 14.851,
+        "after": 50.75
+      },
+      {
+        "sample": "locate-00085",
+        "before": 348.167,
+        "after": 35.5
+      },
+      {
+        "sample": "locate-00086",
+        "before": 20.5,
+        "after": 37.0
+      }
+    ]
+  },
+  "synthetic": [
+    {
+      "count": 3600,
+      "error_over_30_before": 135,
+      "error_over_30_after": 63
+    },
+    {
+      "count": 14400,
+      "error_over_30_before": 299,
+      "error_over_30_after": 145,
+      "new_over_16": 0
+    }
+  ],
+  "red": {
+    "failed": 5,
+    "passed": 5
+  },
+  "targeted": {
+    "passed": 15
+  },
+  "full_suite": {
+    "passed": 1052
+  },
+  "command": "python -m pytest -q tests/test_minimap_angle.py tests/test_minimap_dataset.py",
+  "not_run": "没有原帖的 87 帧盲标集，未测试实际走速、停车次数和路线完成情况。"
+}
