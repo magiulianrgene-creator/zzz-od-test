@@ -1,0 +1,605 @@
+{
+  "issue": 2253,
+  "pr": 3300,
+  "test_pr": 179,
+  "baseline": "37eec2e8045dc21353f27bf910728348bc0b2b42",
+  "tested_commit": "43277059223d9b286c0eba3db7dfda0709742da6",
+  "test_commit": "70662b72156f730cb6219d08f334845b30bed504",
+  "live_game": false,
+  "platform": "Windows",
+  "python": "3.11.18",
+  "pyside": "6.11.1",
+  "summary": "主界面立即重启时，无须等待旧进程的任务线程超时。",
+  "method": "独立 Python 进程执行主界面启动逻辑、真实 Qt 离屏事件循环及三个重启槽。窗口、配置、确认对话框及游戏上下文使用替身。以等待停止信号的线程池任务模拟运行中任务，8.5 秒强制结束模拟等待。新进程执行真实的目录锁和空白 Qt 窗口。失败组模拟启动器不存在，在下一轮定时器回调主动结束测试。",
+  "limits": "未启动游戏、发布版 EXE 或真实自动战斗，不涵盖打包版加载和用户账户控制。耗时为本机单次观测值。",
+  "event_time": "秒。以发起创建新进程的调用为零点。定时器精度可能使多个事件显示为同时发生。",
+  "cases_before": [
+    {
+      "site": "setting",
+      "mode": "active",
+      "parent_exit": 0,
+      "events": [
+        [
+          "worker_started",
+          0.0
+        ],
+        [
+          "launch_requested",
+          0.0
+        ],
+        [
+          "begin",
+          0.188
+        ],
+        [
+          "blocked",
+          5.203
+        ],
+        [
+          "worker_watchdog",
+          8.5
+        ]
+      ]
+    },
+    {
+      "site": "language",
+      "mode": "active",
+      "parent_exit": 0,
+      "events": [
+        [
+          "worker_started",
+          0.0
+        ],
+        [
+          "launch_requested",
+          0.0
+        ],
+        [
+          "begin",
+          0.188
+        ],
+        [
+          "blocked",
+          5.203
+        ],
+        [
+          "worker_watchdog",
+          8.5
+        ]
+      ]
+    },
+    {
+      "site": "resource",
+      "mode": "active",
+      "parent_exit": 0,
+      "events": [
+        [
+          "worker_started",
+          0.0
+        ],
+        [
+          "launch_requested",
+          0.0
+        ],
+        [
+          "begin",
+          0.188
+        ],
+        [
+          "blocked",
+          5.204
+        ],
+        [
+          "worker_watchdog",
+          8.5
+        ]
+      ]
+    },
+    {
+      "site": "setting",
+      "mode": "idle",
+      "parent_exit": 0,
+      "events": [
+        [
+          "launch_requested",
+          0.0
+        ],
+        [
+          "begin",
+          0.203
+        ],
+        [
+          "acquired",
+          0.203
+        ],
+        [
+          "child_loop_ok",
+          0.282
+        ]
+      ]
+    },
+    {
+      "site": "language",
+      "mode": "idle",
+      "parent_exit": 0,
+      "events": [
+        [
+          "launch_requested",
+          0.0
+        ],
+        [
+          "begin",
+          0.203
+        ],
+        [
+          "acquired",
+          0.203
+        ],
+        [
+          "child_loop_ok",
+          0.282
+        ]
+      ]
+    },
+    {
+      "site": "resource",
+      "mode": "idle",
+      "parent_exit": 0,
+      "events": [
+        [
+          "launch_requested",
+          0.0
+        ],
+        [
+          "begin",
+          0.203
+        ],
+        [
+          "acquired",
+          0.203
+        ],
+        [
+          "child_loop_ok",
+          0.282
+        ]
+      ]
+    },
+    {
+      "site": "setting",
+      "mode": "fail",
+      "parent_exit": 0,
+      "events": [
+        [
+          "launch_requested",
+          0.0
+        ],
+        [
+          "spawn_failed",
+          0.0
+        ],
+        [
+          "slot_returned",
+          0.0
+        ],
+        [
+          "still_running",
+          0.094
+        ],
+        [
+          "after_app_shutdown",
+          0.094
+        ],
+        [
+          "main_finally",
+          0.094
+        ]
+      ]
+    },
+    {
+      "site": "language",
+      "mode": "fail",
+      "parent_exit": 0,
+      "events": [
+        [
+          "launch_requested",
+          0.0
+        ],
+        [
+          "spawn_failed",
+          0.0
+        ],
+        [
+          "slot_returned",
+          0.0
+        ],
+        [
+          "still_running",
+          0.094
+        ],
+        [
+          "after_app_shutdown",
+          0.094
+        ],
+        [
+          "main_finally",
+          0.094
+        ]
+      ]
+    },
+    {
+      "site": "resource",
+      "mode": "fail",
+      "parent_exit": 0,
+      "events": [
+        [
+          "launch_requested",
+          0.0
+        ],
+        [
+          "spawn_failed",
+          0.0
+        ],
+        [
+          "slot_returned",
+          0.0
+        ],
+        [
+          "still_running",
+          0.094
+        ],
+        [
+          "after_app_shutdown",
+          0.094
+        ],
+        [
+          "main_finally",
+          0.094
+        ]
+      ]
+    }
+  ],
+  "cases_after": [
+    {
+      "site": "setting",
+      "mode": "active",
+      "parent_exit": 0,
+      "events": [
+        [
+          "worker_started",
+          0.0
+        ],
+        [
+          "launch_requested",
+          0.0
+        ],
+        [
+          "slot_returned",
+          0.0
+        ],
+        [
+          "after_app_shutdown",
+          0.0
+        ],
+        [
+          "worker_stopped",
+          0.0
+        ],
+        [
+          "main_finally",
+          0.0
+        ],
+        [
+          "begin",
+          0.203
+        ],
+        [
+          "acquired",
+          0.203
+        ],
+        [
+          "child_loop_ok",
+          0.281
+        ]
+      ]
+    },
+    {
+      "site": "language",
+      "mode": "active",
+      "parent_exit": 0,
+      "events": [
+        [
+          "worker_started",
+          0.0
+        ],
+        [
+          "launch_requested",
+          0.0
+        ],
+        [
+          "slot_returned",
+          0.0
+        ],
+        [
+          "after_app_shutdown",
+          0.0
+        ],
+        [
+          "worker_stopped",
+          0.0
+        ],
+        [
+          "main_finally",
+          0.0
+        ],
+        [
+          "begin",
+          0.203
+        ],
+        [
+          "acquired",
+          0.203
+        ],
+        [
+          "child_loop_ok",
+          0.281
+        ]
+      ]
+    },
+    {
+      "site": "resource",
+      "mode": "active",
+      "parent_exit": 0,
+      "events": [
+        [
+          "worker_started",
+          0.0
+        ],
+        [
+          "launch_requested",
+          0.0
+        ],
+        [
+          "slot_returned",
+          0.0
+        ],
+        [
+          "after_app_shutdown",
+          0.0
+        ],
+        [
+          "worker_stopped",
+          0.0
+        ],
+        [
+          "main_finally",
+          0.0
+        ],
+        [
+          "begin",
+          0.203
+        ],
+        [
+          "acquired",
+          0.203
+        ],
+        [
+          "child_loop_ok",
+          0.281
+        ]
+      ]
+    },
+    {
+      "site": "setting",
+      "mode": "idle",
+      "parent_exit": 0,
+      "events": [
+        [
+          "launch_requested",
+          0.0
+        ],
+        [
+          "slot_returned",
+          0.0
+        ],
+        [
+          "after_app_shutdown",
+          0.0
+        ],
+        [
+          "main_finally",
+          0.0
+        ],
+        [
+          "begin",
+          0.203
+        ],
+        [
+          "acquired",
+          0.203
+        ],
+        [
+          "child_loop_ok",
+          0.266
+        ]
+      ]
+    },
+    {
+      "site": "language",
+      "mode": "idle",
+      "parent_exit": 0,
+      "events": [
+        [
+          "launch_requested",
+          0.0
+        ],
+        [
+          "slot_returned",
+          0.0
+        ],
+        [
+          "after_app_shutdown",
+          0.0
+        ],
+        [
+          "main_finally",
+          0.0
+        ],
+        [
+          "begin",
+          0.203
+        ],
+        [
+          "acquired",
+          0.203
+        ],
+        [
+          "child_loop_ok",
+          0.281
+        ]
+      ]
+    },
+    {
+      "site": "resource",
+      "mode": "idle",
+      "parent_exit": 0,
+      "events": [
+        [
+          "launch_requested",
+          0.0
+        ],
+        [
+          "slot_returned",
+          0.0
+        ],
+        [
+          "after_app_shutdown",
+          0.0
+        ],
+        [
+          "main_finally",
+          0.0
+        ],
+        [
+          "begin",
+          0.203
+        ],
+        [
+          "acquired",
+          0.203
+        ],
+        [
+          "child_loop_ok",
+          0.281
+        ]
+      ]
+    },
+    {
+      "site": "setting",
+      "mode": "fail",
+      "parent_exit": 0,
+      "events": [
+        [
+          "launch_requested",
+          0.0
+        ],
+        [
+          "spawn_failed",
+          0.0
+        ],
+        [
+          "slot_returned",
+          0.0
+        ],
+        [
+          "still_running",
+          0.093
+        ],
+        [
+          "after_app_shutdown",
+          0.093
+        ],
+        [
+          "main_finally",
+          0.093
+        ]
+      ]
+    },
+    {
+      "site": "language",
+      "mode": "fail",
+      "parent_exit": 0,
+      "events": [
+        [
+          "launch_requested",
+          0.0
+        ],
+        [
+          "spawn_failed",
+          0.0
+        ],
+        [
+          "slot_returned",
+          0.0
+        ],
+        [
+          "still_running",
+          0.093
+        ],
+        [
+          "after_app_shutdown",
+          0.093
+        ],
+        [
+          "main_finally",
+          0.093
+        ]
+      ]
+    },
+    {
+      "site": "resource",
+      "mode": "fail",
+      "parent_exit": 0,
+      "events": [
+        [
+          "launch_requested",
+          0.0
+        ],
+        [
+          "spawn_failed",
+          0.0
+        ],
+        [
+          "slot_returned",
+          0.0
+        ],
+        [
+          "still_running",
+          0.094
+        ],
+        [
+          "after_app_shutdown",
+          0.094
+        ],
+        [
+          "main_finally",
+          0.094
+        ]
+      ]
+    }
+  ],
+  "tests": {
+    "previous_with_new_assertions": {
+      "failed": 3,
+      "passed": 18
+    },
+    "targeted_passed": 21,
+    "extended_passed": 94,
+    "extended_subtests_passed": 8,
+    "commands": [
+      "pytest -q zzz-od-test/test/one_dragon/launcher/test_instance_lock.py",
+      "pytest -q zzz-od-test/test/one_dragon/launcher zzz-od-test/test/one_dragon/utils zzz-od-test/test/one_dragon/envs/test_runtime_compatibility.py zzz-od-test/test/one_dragon/envs/test_update_service.py zzz-od-test/test/one_dragon/envs/git_service/test_check_manifest_compatible.py"
+    ],
+    "resources_clean": true,
+    "manifest_compatible": true
+  }
+}
