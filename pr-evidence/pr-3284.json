@@ -1,0 +1,113 @@
+{
+  "environment": "Windows / Python 3.11.18 / pytest / CPU OCR, offline or loopback only",
+  "comparison_note": "两版采用相同的配套测试。未通过数包含缺少新功能或接口的用例，不能按故障数理解。观察结果来自离线复现，专项输出来自下列测试文件。未运行游戏。",
+  "test_base": "d5a40f37c17394556d8c814c2a61c8e26edcf4fd",
+  "apply_patch": "比较主仓基线与 PR 提交，测试仓固定在配套 PR 提交。",
+  "host_pr": 3284,
+  "test_pr": 164,
+  "upstream_base": "0ceb9486f8d0c57d8ab8b6177e29f7a9f62a4809",
+  "host_patch": "7c91b342a9a681b1127c0c620f6752ffafe55fef",
+  "test_patch": "14071522e58ed5cbd0f2baea0d18a8b7c48d3ba3",
+  "topic": "全自动医疗仓",
+  "question": "走普通路线，会不会错过医疗仓？",
+  "scenario": "选择普通路线，关闭调试。向两版提供同一张含「启动医疗仓」和「暂时离开」的画面。",
+  "observation": [
+    "直接离开",
+    "优先启动医疗仓"
+  ],
+  "measurements": [
+    [
+      "普通路线",
+      "暂时离开",
+      "启动医疗仓"
+    ],
+    [
+      "点击位置",
+      "(1442, 679)",
+      "(1452, 559)"
+    ]
+  ],
+  "pytest_arguments": [
+    "zzz-od-test/test/zzz_od/hollow_zero/event/test_medical_pod.py"
+  ],
+  "fixture": "screens/零号空洞-事件/全自动医疗仓.webp",
+  "recorded_clicks": [
+    [
+      1442,
+      679
+    ],
+    [
+      1452,
+      559
+    ]
+  ],
+  "results": [
+    {
+      "side": "before",
+      "summary": "8 failed, 9 passed, 2 warnings in 7.06s",
+      "functions": {
+        "test_medical_pod_follows_configured_priority": {
+          "passed": 2,
+          "failed": 2
+        },
+        "test_departure_is_dialogue_instead_of_map": {
+          "failed": 2
+        },
+        "test_repeated_pod_recovers_missing_white_text": {
+          "failed": 2
+        },
+        "test_other_departures_are_not_pod_events": {
+          "passed": 4
+        },
+        "test_departure_respects_ignored_events": {
+          "passed": 1
+        },
+        "test_disabled_start_does_not_get_clicked": {
+          "passed": 2
+        },
+        "test_medical_pod_retries_if_no_option_is_enabled": {
+          "failed": 1
+        },
+        "test_pod_rechecks_title_after_transition": {
+          "failed": 1
+        }
+      },
+      "passed": 9,
+      "failed": 8,
+      "setup": 0
+    },
+    {
+      "side": "after",
+      "summary": "17 passed, 2 warnings in 5.41s",
+      "functions": {
+        "test_medical_pod_follows_configured_priority": {
+          "passed": 4
+        },
+        "test_departure_is_dialogue_instead_of_map": {
+          "passed": 2
+        },
+        "test_repeated_pod_recovers_missing_white_text": {
+          "passed": 2
+        },
+        "test_other_departures_are_not_pod_events": {
+          "passed": 4
+        },
+        "test_departure_respects_ignored_events": {
+          "passed": 1
+        },
+        "test_disabled_start_does_not_get_clicked": {
+          "passed": 2
+        },
+        "test_medical_pod_retries_if_no_option_is_enabled": {
+          "passed": 1
+        },
+        "test_pod_rechecks_title_after_transition": {
+          "passed": 1
+        }
+      },
+      "passed": 17,
+      "failed": 0,
+      "setup": 0
+    }
+  ]
+}

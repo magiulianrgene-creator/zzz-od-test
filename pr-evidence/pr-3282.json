@@ -1,0 +1,144 @@
+{
+  "environment": "Windows / Python 3.11.18 / pytest / CPU OCR, offline or loopback only",
+  "comparison_note": "两版采用相同的配套测试。未通过数包含缺少新功能或接口的用例，不能按故障数理解。观察结果来自离线复现，专项输出来自下列测试文件。未运行游戏。",
+  "test_base": "d5a40f37c17394556d8c814c2a61c8e26edcf4fd",
+  "apply_patch": "比较主仓基线与 PR 提交，测试仓固定在配套 PR 提交。",
+  "host_pr": 3282,
+  "test_pr": 162,
+  "upstream_base": "0ceb9486f8d0c57d8ab8b6177e29f7a9f62a4809",
+  "host_patch": "4089cb3f1e9c835bfc75ec3fcda45852d1e368a3",
+  "test_patch": "39f593b18070c98dc18ebc3e0e42ab3a92fcc03a",
+  "topic": "安装环境",
+  "question": "第一个下载源坏了，还能装好环境吗？",
+  "scenario": "用本机服务依次返回服务不可用、损坏的压缩包和有效包。另测所有来源都失败的情况。",
+  "observation": [
+    "第一个源报错后结束",
+    "从第 3 个源安装成功"
+  ],
+  "measurements": [
+    [
+      "来源 1 · 服务不可用",
+      "HTTP 503",
+      "HTTP 503"
+    ],
+    [
+      "来源 2 · 坏压缩包",
+      "未尝试",
+      "跳过坏包"
+    ],
+    [
+      "来源 3 · 有效压缩包",
+      "未尝试",
+      "成功解压"
+    ],
+    [
+      "所有来源均失败",
+      "旧文件保留",
+      "旧文件保留"
+    ]
+  ],
+  "pytest_arguments": [
+    "zzz-od-test/test/one_dragon/envs/test_download_service.py"
+  ],
+  "fixture": "",
+  "recorded_clicks": null,
+  "results": [
+    {
+      "side": "before",
+      "summary": "15 failed, 3 passed, 1 warning in 1.12s",
+      "functions": {
+        "test_download_prefers_selection_then_last_success": {
+          "failed": 1
+        },
+        "test_unknown_last_source_is_not_a_download_url": {
+          "failed": 1
+        },
+        "test_install_recovers_from_network_and_archive_errors": {
+          "failed": 2
+        },
+        "test_all_fail_keeps_installed_runtime": {
+          "failed": 2
+        },
+        "test_bad_cache_does_not_consume_download_budget": {
+          "failed": 1
+        },
+        "test_cache_hit_preserves_preference": {
+          "passed": 1
+        },
+        "test_retry_limit_never_repeats_a_source": {
+          "passed": 2,
+          "failed": 2
+        },
+        "test_env_source_proxy_does_not_leak_to_mirror": {
+          "failed": 1
+        },
+        "test_preference_write_failure_keeps_success": {
+          "failed": 1
+        },
+        "test_locked_destination_restores_previous_install": {
+          "failed": 1
+        },
+        "test_install_completion_only_after_extraction": {
+          "failed": 1
+        },
+        "test_install_keeps_file_at_destination": {
+          "failed": 1
+        },
+        "test_locked_cache_cleanup_does_not_invalidate_install": {
+          "failed": 1
+        }
+      },
+      "passed": 3,
+      "failed": 15,
+      "setup": 0
+    },
+    {
+      "side": "after",
+      "summary": "18 passed, 1 warning in 0.23s",
+      "functions": {
+        "test_download_prefers_selection_then_last_success": {
+          "passed": 1
+        },
+        "test_unknown_last_source_is_not_a_download_url": {
+          "passed": 1
+        },
+        "test_install_recovers_from_network_and_archive_errors": {
+          "passed": 2
+        },
+        "test_all_fail_keeps_installed_runtime": {
+          "passed": 2
+        },
+        "test_bad_cache_does_not_consume_download_budget": {
+          "passed": 1
+        },
+        "test_cache_hit_preserves_preference": {
+          "passed": 1
+        },
+        "test_retry_limit_never_repeats_a_source": {
+          "passed": 4
+        },
+        "test_env_source_proxy_does_not_leak_to_mirror": {
+          "passed": 1
+        },
+        "test_preference_write_failure_keeps_success": {
+          "passed": 1
+        },
+        "test_locked_destination_restores_previous_install": {
+          "passed": 1
+        },
+        "test_install_completion_only_after_extraction": {
+          "passed": 1
+        },
+        "test_install_keeps_file_at_destination": {
+          "passed": 1
+        },
+        "test_locked_cache_cleanup_does_not_invalidate_install": {
+          "passed": 1
+        }
+      },
+      "passed": 18,
+      "failed": 0,
+      "setup": 0
+    }
+  ]
+}

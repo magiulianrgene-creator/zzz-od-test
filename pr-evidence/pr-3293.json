@@ -1,0 +1,115 @@
+{
+  "environment": "Windows / Python 3.11.18 / pytest / CPU OCR, offline or loopback only",
+  "comparison_note": "两版采用相同的配套测试。未通过数包含缺少新功能或接口的用例，不能按故障数理解。观察结果来自离线复现，专项输出来自下列测试文件。未运行游戏。",
+  "test_base": "d5a40f37c17394556d8c814c2a61c8e26edcf4fd",
+  "apply_patch": "比较主仓基线与 PR 提交，测试仓固定在配套 PR 提交。",
+  "host_pr": 3293,
+  "test_pr": 173,
+  "upstream_base": "0ceb9486f8d0c57d8ab8b6177e29f7a9f62a4809",
+  "host_patch": "5aac8856314ea46cff44a03e684e0117b409eda3",
+  "test_patch": "c48b6cc89e75cd4ab045ea1cf0c00f52a58bcbc3",
+  "topic": "零号空洞",
+  "question": "已经回到大世界，还会继续点空白吗？",
+  "scenario": "回放零号空洞终端前的普通大世界画面。最多观察三轮，记录空白点击和退出判断。",
+  "observation": [
+    "连续点空白 3 次",
+    "停止空点，复核位置"
+  ],
+  "measurements": [
+    [
+      "空白点击",
+      "3 次",
+      "0 次"
+    ],
+    [
+      "识别结果",
+      "3 轮都未识别",
+      "第 2 帧确认已返回"
+    ]
+  ],
+  "pytest_arguments": [
+    "zzz-od-test/test/zzz_od/hollow_zero/test_unexpected_return_to_world.py"
+  ],
+  "fixture": "screens/大世界/零号空洞终端前.webp",
+  "recorded_clicks": [
+    null,
+    null
+  ],
+  "results": [
+    {
+      "side": "before",
+      "summary": "19 failed, 9 passed, 2 warnings in 7.44s",
+      "functions": {
+        "test_new_run_does_not_inherit_the_previous_map": {
+          "failed": 1,
+          "passed": 1
+        },
+        "test_two_world_frames_stop_without_input_or_credit": {
+          "failed": 2
+        },
+        "test_world_confirmation_at_retry_limit": {
+          "failed": 6
+        },
+        "test_unknown_frame_still_uses_normal_fallback_and_breaks_streak": {
+          "failed": 1
+        },
+        "test_event_takes_precedence_after_a_loading_flash": {
+          "failed": 1
+        },
+        "test_partial_world_hud_does_not_trigger_reentry": {
+          "passed": 2
+        },
+        "test_app_retries_only_a_confirmed_return_once": {
+          "failed": 4,
+          "passed": 4
+        },
+        "test_deploy_after_resuming_a_previous_run": {
+          "failed": 2,
+          "passed": 2
+        },
+        "test_real_runner_returns_to_entry_and_rechecks_quota": {
+          "failed": 2
+        }
+      },
+      "passed": 9,
+      "failed": 19,
+      "setup": 0
+    },
+    {
+      "side": "after",
+      "summary": "28 passed, 2 warnings in 6.28s",
+      "functions": {
+        "test_new_run_does_not_inherit_the_previous_map": {
+          "passed": 2
+        },
+        "test_two_world_frames_stop_without_input_or_credit": {
+          "passed": 2
+        },
+        "test_world_confirmation_at_retry_limit": {
+          "passed": 6
+        },
+        "test_unknown_frame_still_uses_normal_fallback_and_breaks_streak": {
+          "passed": 1
+        },
+        "test_event_takes_precedence_after_a_loading_flash": {
+          "passed": 1
+        },
+        "test_partial_world_hud_does_not_trigger_reentry": {
+          "passed": 2
+        },
+        "test_app_retries_only_a_confirmed_return_once": {
+          "passed": 8
+        },
+        "test_deploy_after_resuming_a_previous_run": {
+          "passed": 4
+        },
+        "test_real_runner_returns_to_entry_and_rechecks_quota": {
+          "passed": 2
+        }
+      },
+      "passed": 28,
+      "failed": 0,
+      "setup": 0
+    }
+  ]
+}

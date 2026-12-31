@@ -1,0 +1,221 @@
+{
+  "environment": "Windows / Python 3.11.18 / pytest / CPU OCR, offline or loopback only",
+  "comparison_note": "两版采用相同的配套测试。未通过数包含缺少新功能或接口的用例，不能按故障数理解。观察结果来自离线复现，专项输出来自下列测试文件。未运行游戏。",
+  "test_base": "d5a40f37c17394556d8c814c2a61c8e26edcf4fd",
+  "apply_patch": "在所列两仓基线上应用对应 PR 文件改动。",
+  "host_pr": 3270,
+  "test_pr": 153,
+  "upstream_base": "0ceb9486f8d0c57d8ab8b6177e29f7a9f62a4809",
+  "host_patch": "151a994a7bf7ea2b0cfbdcc87b7f87baeb025762",
+  "test_patch": "ce699bd5bcff826048da2a2eff92d631c82ef293",
+  "topic": "任务恢复",
+  "question": "只看到小地图，下一项任务能开始吗？",
+  "scenario": "两版都使用同一张非大世界截图。模拟只找到小地图，其他位置判断都没有结果。",
+  "observation": [
+    "提前放行",
+    "等待大世界画面"
+  ],
+  "measurements": [
+    [
+      "小地图信号",
+      "已找到",
+      "已找到"
+    ],
+    [
+      "普通大世界画面",
+      "未确认",
+      "未确认"
+    ],
+    [
+      "返回节点结果",
+      "成功 · 发现地图",
+      "等待复核画面"
+    ],
+    [
+      "本轮模拟点击",
+      "0 次",
+      "0 次"
+    ]
+  ],
+  "pytest_arguments": [
+    "zzz-od-test/test/zzz_od/operation/test_world_recovery.py"
+  ],
+  "fixture": "",
+  "recorded_clicks": null,
+  "results": [
+    {
+      "side": "before",
+      "summary": "2 warnings, 41 errors in 4.93s",
+      "functions": {
+        "test_minimap_alone_is_not_world": {
+          "setup_error": 1
+        },
+        "test_recovery_precedes_generic_clicks": {
+          "setup_error": 2
+        },
+        "test_verify_recovery_destination": {
+          "setup_error": 3
+        },
+        "test_group_stops_before_next_app_when_recovery_fails": {
+          "setup_error": 1
+        },
+        "test_login_can_skip_intermediate_frames": {
+          "setup_error": 2
+        },
+        "test_force_login_is_not_bypassed": {
+          "setup_error": 1
+        },
+        "test_multiple_claims_fail_without_input": {
+          "setup_error": 1
+        },
+        "test_no_claim_preserves_navigation": {
+          "setup_error": 1
+        },
+        "test_recovery_failure_never_falls_through": {
+          "setup_error": 3
+        },
+        "test_factory_cannot_suppress_recursive_recovery": {
+          "setup_error": 2
+        },
+        "test_parallel_claim_rejected_without_failing_owner": {
+          "setup_error": 1
+        },
+        "test_group_checks_own_game_before_starting_it": {
+          "setup_error": 1
+        },
+        "test_group_stops_even_when_application_handles_nested_failure": {
+          "setup_error": 1
+        },
+        "test_group_waits_for_frame_without_skipping_application": {
+          "setup_error": 1
+        },
+        "test_group_keeps_normal_failure_policy": {
+          "setup_error": 1
+        },
+        "test_transport_still_receives_minimap_status": {
+          "setup_error": 1
+        },
+        "test_disabled_and_finished_apps_do_not_touch_game": {
+          "setup_error": 2
+        },
+        "test_recovery_failure_does_not_leak_into_new_run": {
+          "setup_error": 1
+        },
+        "test_recover_before_accepting_cached_world": {
+          "setup_error": 1
+        },
+        "test_group_starts_application_only_after_host_verifies_world": {
+          "setup_error": 1
+        },
+        "test_pause_during_recovery_waits_for_new_frame": {
+          "setup_error": 3
+        },
+        "test_pause_and_resume_in_one_capture_discard_old_world": {
+          "setup_error": 1
+        },
+        "test_pause_between_screenshot_and_claim": {
+          "setup_error": 4
+        },
+        "test_resume_on_unclaimed_menu_rechecks_without_using_old_frame": {
+          "setup_error": 2
+        },
+        "test_stop_wins_over_pending_resume": {
+          "setup_error": 1
+        },
+        "test_stopped_recovery_cannot_start_application": {
+          "setup_error": 2
+        }
+      },
+      "passed": 0,
+      "failed": 0,
+      "setup": 41
+    },
+    {
+      "side": "after",
+      "summary": "41 passed, 2 warnings in 5.22s",
+      "functions": {
+        "test_minimap_alone_is_not_world": {
+          "passed": 1
+        },
+        "test_recovery_precedes_generic_clicks": {
+          "passed": 2
+        },
+        "test_verify_recovery_destination": {
+          "passed": 3
+        },
+        "test_group_stops_before_next_app_when_recovery_fails": {
+          "passed": 1
+        },
+        "test_login_can_skip_intermediate_frames": {
+          "passed": 2
+        },
+        "test_force_login_is_not_bypassed": {
+          "passed": 1
+        },
+        "test_multiple_claims_fail_without_input": {
+          "passed": 1
+        },
+        "test_no_claim_preserves_navigation": {
+          "passed": 1
+        },
+        "test_recovery_failure_never_falls_through": {
+          "passed": 3
+        },
+        "test_factory_cannot_suppress_recursive_recovery": {
+          "passed": 2
+        },
+        "test_parallel_claim_rejected_without_failing_owner": {
+          "passed": 1
+        },
+        "test_group_checks_own_game_before_starting_it": {
+          "passed": 1
+        },
+        "test_group_stops_even_when_application_handles_nested_failure": {
+          "passed": 1
+        },
+        "test_group_waits_for_frame_without_skipping_application": {
+          "passed": 1
+        },
+        "test_group_keeps_normal_failure_policy": {
+          "passed": 1
+        },
+        "test_transport_still_receives_minimap_status": {
+          "passed": 1
+        },
+        "test_disabled_and_finished_apps_do_not_touch_game": {
+          "passed": 2
+        },
+        "test_recovery_failure_does_not_leak_into_new_run": {
+          "passed": 1
+        },
+        "test_recover_before_accepting_cached_world": {
+          "passed": 1
+        },
+        "test_group_starts_application_only_after_host_verifies_world": {
+          "passed": 1
+        },
+        "test_pause_during_recovery_waits_for_new_frame": {
+          "passed": 3
+        },
+        "test_pause_and_resume_in_one_capture_discard_old_world": {
+          "passed": 1
+        },
+        "test_pause_between_screenshot_and_claim": {
+          "passed": 4
+        },
+        "test_resume_on_unclaimed_menu_rechecks_without_using_old_frame": {
+          "passed": 2
+        },
+        "test_stop_wins_over_pending_resume": {
+          "passed": 1
+        },
+        "test_stopped_recovery_cannot_start_application": {
+          "passed": 2
+        }
+      },
+      "passed": 41,
+      "failed": 0,
+      "setup": 0
+    }
+  ]
+}

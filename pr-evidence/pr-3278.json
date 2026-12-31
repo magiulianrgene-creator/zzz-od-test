@@ -1,0 +1,101 @@
+{
+  "environment": "Windows / Python 3.11.18 / pytest / CPU OCR, offline or loopback only",
+  "comparison_note": "两版采用相同的配套测试。未通过数包含缺少新功能或接口的用例，不能按故障数理解。观察结果来自离线复现，专项输出来自下列测试文件。未运行游戏。",
+  "test_base": "d5a40f37c17394556d8c814c2a61c8e26edcf4fd",
+  "apply_patch": "比较主仓基线与 PR 提交，测试仓固定在配套 PR 提交。",
+  "host_pr": 3278,
+  "test_pr": 158,
+  "upstream_base": "0ceb9486f8d0c57d8ab8b6177e29f7a9f62a4809",
+  "host_patch": "e4175f1bec4fc41fe8aaed38b867ee9a9abda5eb",
+  "test_patch": "c555a76b41f41b7e5a8cd827368575b965d8ccc9",
+  "topic": "零号银行",
+  "question": "只想离开银行，脚本会点哪一行？",
+  "scenario": "普通路线、调试关闭。回放同一张菜单，记录第一个有坐标的模拟点击。",
+  "observation": [
+    "误点取款",
+    "点中离开"
+  ],
+  "measurements": [
+    [
+      "菜单行",
+      "第 2 行 · 取款",
+      "第 4 行 · 离开"
+    ],
+    [
+      "点击位置",
+      "(1423, 560)",
+      "(1421, 785)"
+    ]
+  ],
+  "pytest_arguments": [
+    "zzz-od-test/test/zzz_od/hollow_zero/event/test_bank_exit.py"
+  ],
+  "fixture": "screens/零号空洞-事件/零号银行.webp",
+  "recorded_clicks": [
+    [
+      1423,
+      560
+    ],
+    [
+      1421,
+      785
+    ]
+  ],
+  "results": [
+    {
+      "side": "before",
+      "summary": "9 failed, 5 passed, 2 warnings in 5.28s",
+      "functions": {
+        "test_bank_exit_from_screenshot": {
+          "passed": 2,
+          "failed": 2
+        },
+        "test_bank_does_not_click_last_text": {
+          "failed": 6
+        },
+        "test_bank_recheck_needs_title": {
+          "failed": 1
+        },
+        "test_bank_dialogue_advances_with_blank_click": {
+          "passed": 1
+        },
+        "test_bank_keeps_enabled_deposit": {
+          "passed": 1
+        },
+        "test_other_event_keeps_bottom_fallback": {
+          "passed": 1
+        }
+      },
+      "passed": 5,
+      "failed": 9,
+      "setup": 0
+    },
+    {
+      "side": "after",
+      "summary": "14 passed, 2 warnings in 4.59s",
+      "functions": {
+        "test_bank_exit_from_screenshot": {
+          "passed": 4
+        },
+        "test_bank_does_not_click_last_text": {
+          "passed": 6
+        },
+        "test_bank_recheck_needs_title": {
+          "passed": 1
+        },
+        "test_bank_dialogue_advances_with_blank_click": {
+          "passed": 1
+        },
+        "test_bank_keeps_enabled_deposit": {
+          "passed": 1
+        },
+        "test_other_event_keeps_bottom_fallback": {
+          "passed": 1
+        }
+      },
+      "passed": 14,
+      "failed": 0,
+      "setup": 0
+    }
+  ]
+}

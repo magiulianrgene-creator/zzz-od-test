@@ -1,0 +1,91 @@
+{
+  "environment": "Windows / Python 3.11.18 / pytest / CPU OCR, offline or loopback only",
+  "comparison_note": "两版采用相同的配套测试。未通过数包含缺少新功能或接口的用例，不能按故障数理解。观察结果来自离线复现，专项输出来自下列测试文件。未运行游戏。",
+  "test_base": "d5a40f37c17394556d8c814c2a61c8e26edcf4fd",
+  "apply_patch": "比较主仓基线与 PR 提交，测试仓固定在配套 PR 提交。",
+  "host_pr": 3283,
+  "test_pr": 163,
+  "upstream_base": "0ceb9486f8d0c57d8ab8b6177e29f7a9f62a4809",
+  "host_patch": "86d7e80d763faffab2faadf1cff4025da21e201f",
+  "test_patch": "2cb38fd1c9b5021cdd9cb3be2d87234665951b63",
+  "topic": "善战门",
+  "question": "画面上写着开门，为什么过不去？",
+  "scenario": "用同一入口图检查开门文字，再用不同分辨率、压缩和裁切输入检查识别稳定性。",
+  "observation": [
+    "没认出开门",
+    "点中开门"
+  ],
+  "measurements": [
+    [
+      "原图",
+      "没有点中开门",
+      "点击 (1423, 774)"
+    ],
+    [
+      "6 种图片输入",
+      "1 种成功",
+      "6 种成功"
+    ]
+  ],
+  "pytest_arguments": [
+    "zzz-od-test/test/zzz_od/hollow_zero/event/test_door_battle.py"
+  ],
+  "fixture": "screens/零号空洞-事件/善战开门.webp",
+  "recorded_clicks": [
+    null,
+    [
+      1423,
+      774
+    ]
+  ],
+  "results": [
+    {
+      "side": "before",
+      "summary": "6 failed, 4 passed, 2 warnings in 5.17s",
+      "functions": {
+        "test_battle_door_from_screenshot": {
+          "failed": 2
+        },
+        "test_unrelated_entry_is_not_clicked": {
+          "failed": 3
+        },
+        "test_failed_door_click_retries": {
+          "failed": 1
+        },
+        "test_incomplete_or_unrelated_entry_keeps_quarantine_fallback": {
+          "passed": 3
+        },
+        "test_full_event_area_can_still_open_door": {
+          "passed": 1
+        }
+      },
+      "passed": 4,
+      "failed": 6,
+      "setup": 0
+    },
+    {
+      "side": "after",
+      "summary": "10 passed, 2 warnings in 4.51s",
+      "functions": {
+        "test_battle_door_from_screenshot": {
+          "passed": 2
+        },
+        "test_unrelated_entry_is_not_clicked": {
+          "passed": 3
+        },
+        "test_failed_door_click_retries": {
+          "passed": 1
+        },
+        "test_incomplete_or_unrelated_entry_keeps_quarantine_fallback": {
+          "passed": 3
+        },
+        "test_full_event_area_can_still_open_door": {
+          "passed": 1
+        }
+      },
+      "passed": 10,
+      "failed": 0,
+      "setup": 0
+    }
+  ]
+}

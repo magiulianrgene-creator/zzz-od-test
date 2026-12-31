@@ -1,0 +1,119 @@
+{
+  "environment": "Windows / Python 3.11.18 / pytest / CPU OCR, offline or loopback only",
+  "comparison_note": "两版采用相同的配套测试。未通过数包含缺少新功能或接口的用例，不能按故障数理解。观察结果来自离线复现，专项输出来自下列测试文件。未运行游戏。",
+  "test_base": "d5a40f37c17394556d8c814c2a61c8e26edcf4fd",
+  "apply_patch": "比较主仓基线与 PR 提交，测试仓固定在配套 PR 提交。",
+  "host_pr": 3285,
+  "test_pr": 165,
+  "upstream_base": "0ceb9486f8d0c57d8ab8b6177e29f7a9f62a4809",
+  "host_patch": "4fc19934cbd55376b96201f98f3f974193927938",
+  "test_patch": "d23cccd859a24f8197bc8c403b646d161d859af6",
+  "topic": "商店与守门人",
+  "question": "仍在商店，能把守门人格标成已到达吗？",
+  "scenario": "按日志模拟商店入口一直可见。目标在右边相邻一格，使用前台键鼠模式的模拟控制器。",
+  "observation": [
+    "误判到达，启动决斗",
+    "暂不登记，等待确认"
+  ],
+  "measurements": [
+    [
+      "地图点击",
+      "5 次",
+      "1 次"
+    ],
+    [
+      "短按向右",
+      "0 次",
+      "1 次"
+    ],
+    [
+      "更新已到达位置",
+      "1 次",
+      "0 次"
+    ],
+    [
+      "启动守门人决斗",
+      "1 次",
+      "0 次"
+    ]
+  ],
+  "pytest_arguments": [
+    "zzz-od-test/test/zzz_od/hollow_zero/test_merchant_gate_move.py"
+  ],
+  "fixture": "",
+  "recorded_clicks": null,
+  "results": [
+    {
+      "side": "before",
+      "summary": "16 failed, 3 passed, 2 warnings in 4.32s",
+      "functions": {
+        "test_shop_still_visible_does_not_start_duel_or_mark_visited": {
+          "failed": 1
+        },
+        "test_successful_click_does_not_send_extra_key": {
+          "passed": 2
+        },
+        "test_other_directions_and_distant_targets_never_step_right": {
+          "failed": 4
+        },
+        "test_shop_recovery_requires_active_foreground_keyboard": {
+          "failed": 5
+        },
+        "test_rejected_map_click_does_not_advance": {
+          "failed": 1
+        },
+        "test_shop_on_new_frame_only_does_not_send_key": {
+          "failed": 1
+        },
+        "test_missing_duel_after_leaving_shop_waits_for_new_frame": {
+          "failed": 3
+        },
+        "test_ordinary_gate_without_shop_keeps_original_handler": {
+          "passed": 1
+        },
+        "test_unavailable_screenshot_does_not_send_key_or_mark_visited": {
+          "failed": 1
+        }
+      },
+      "passed": 3,
+      "failed": 16,
+      "setup": 0
+    },
+    {
+      "side": "after",
+      "summary": "19 passed, 2 warnings in 4.44s",
+      "functions": {
+        "test_shop_still_visible_does_not_start_duel_or_mark_visited": {
+          "passed": 1
+        },
+        "test_successful_click_does_not_send_extra_key": {
+          "passed": 2
+        },
+        "test_other_directions_and_distant_targets_never_step_right": {
+          "passed": 4
+        },
+        "test_shop_recovery_requires_active_foreground_keyboard": {
+          "passed": 5
+        },
+        "test_rejected_map_click_does_not_advance": {
+          "passed": 1
+        },
+        "test_shop_on_new_frame_only_does_not_send_key": {
+          "passed": 1
+        },
+        "test_missing_duel_after_leaving_shop_waits_for_new_frame": {
+          "passed": 3
+        },
+        "test_ordinary_gate_without_shop_keeps_original_handler": {
+          "passed": 1
+        },
+        "test_unavailable_screenshot_does_not_send_key_or_mark_visited": {
+          "passed": 1
+        }
+      },
+      "passed": 19,
+      "failed": 0,
+      "setup": 0
+    }
+  ]
+}

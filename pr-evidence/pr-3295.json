@@ -1,0 +1,72 @@
+{
+  "environment": "Windows / Python 3.11.18 / pytest / CPU OCR, offline or loopback only",
+  "comparison_note": "两版采用相同的配套测试。未通过数包含缺少新功能或接口的用例，不能按故障数理解。观察结果来自离线复现，专项输出来自下列测试文件。未运行游戏。",
+  "test_base": "d5a40f37c17394556d8c814c2a61c8e26edcf4fd",
+  "apply_patch": "比较主仓基线与 PR 提交，测试仓固定在配套 PR 提交。",
+  "host_pr": 3295,
+  "test_pr": 175,
+  "upstream_base": "0ceb9486f8d0c57d8ab8b6177e29f7a9f62a4809",
+  "host_patch": "449df8f26db22404c95fe4fff154ec00369fe741",
+  "test_patch": "b34ab220b833ed9041ef47578ebb6519b14321ac",
+  "topic": "自动战斗",
+  "question": "上一条动作瞬间完成，下一条还能执行吗？",
+  "scenario": "刻意让短动作在提交线程返回前完成。检查普通战斗循环和事件触发两条路径。",
+  "observation": [
+    "两条路径都卡住",
+    "都能继续调度"
+  ],
+  "measurements": [
+    [
+      "主循环的提前完成用例",
+      "未能返回",
+      "通过"
+    ],
+    [
+      "事件触发的提前完成用例",
+      "未能返回",
+      "通过"
+    ],
+    [
+      "压力测试 · 主循环",
+      "出现阻塞",
+      "完成 60,000 次"
+    ],
+    [
+      "压力测试 · 事件",
+      "出现阻塞",
+      "完成 60,000 次"
+    ]
+  ],
+  "pytest_arguments": [
+    "zzz-od-test/test/one_dragon/base/conditional_operation/test_task_completion.py"
+  ],
+  "fixture": "",
+  "recorded_clicks": null,
+  "results": [
+    {
+      "side": "before",
+      "summary": "2 failed, 4 passed, 1 warning in 0.37s",
+      "functions": {
+        "test_completion_is_counted_once_without_blocking": {
+          "failed": 2,
+          "passed": 4
+        }
+      },
+      "passed": 4,
+      "failed": 2,
+      "setup": 0
+    },
+    {
+      "side": "after",
+      "summary": "6 passed, 1 warning in 0.10s",
+      "functions": {
+        "test_completion_is_counted_once_without_blocking": {
+          "passed": 6
+        }
+      },
+      "passed": 6,
+      "failed": 0,
+      "setup": 0
+    }
+  ]
+}

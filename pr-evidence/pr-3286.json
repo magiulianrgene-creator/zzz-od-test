@@ -1,0 +1,101 @@
+{
+  "environment": "Windows / Python 3.11.18 / pytest / CPU OCR, offline or loopback only",
+  "comparison_note": "两版采用相同的配套测试。未通过数包含缺少新功能或接口的用例，不能按故障数理解。观察结果来自离线复现，专项输出来自下列测试文件。未运行游戏。",
+  "test_base": "d5a40f37c17394556d8c814c2a61c8e26edcf4fd",
+  "apply_patch": "比较主仓基线与 PR 提交，测试仓固定在配套 PR 提交。",
+  "host_pr": 3286,
+  "test_pr": 166,
+  "upstream_base": "0ceb9486f8d0c57d8ab8b6177e29f7a9f62a4809",
+  "host_patch": "265fdec8ba5a2e17fd31ed8bbea6fc1a758affae",
+  "test_patch": "98a73cf7c7242f8fa78942ce6d61d5cf5b3f1bf2",
+  "topic": "迷失之地",
+  "question": "白点还在，突然遇敌会先做什么？",
+  "scenario": "模拟移动中目标白点始终可见，同时出现完整开战提示。另测不完整文字的干扰。",
+  "observation": [
+    "继续追着白点走",
+    "先处理遭遇战斗"
+  ],
+  "measurements": [
+    [
+      "追踪目标",
+      "持续可见",
+      "持续可见"
+    ],
+    [
+      "开战提示",
+      "已出现",
+      "已出现"
+    ],
+    [
+      "移动节点返回",
+      "开始移动",
+      "遭遇战斗"
+    ],
+    [
+      "仅有半句提示",
+      "不打断",
+      "不打断"
+    ]
+  ],
+  "pytest_arguments": [
+    "zzz-od-test/test/zzz_od/application/hollow_zero/lost_void/test_moving_encounter.py"
+  ],
+  "fixture": "",
+  "recorded_clicks": null,
+  "results": [
+    {
+      "side": "before",
+      "summary": "10 failed, 5 passed, 2 warnings in 3.76s",
+      "functions": {
+        "test_combat_interrupts_visible_target": {
+          "failed": 4
+        },
+        "test_partial_prompt_alone_does_not_interrupt": {
+          "passed": 5
+        },
+        "test_shared_frame_interval_and_clock_reset": {
+          "failed": 1
+        },
+        "test_damage_on_current_frame_interrupts_even_without_text": {
+          "failed": 1
+        },
+        "test_only_current_flash_interrupts_movement": {
+          "failed": 3
+        },
+        "test_level_receives_encounter_with_target_visible_throughout": {
+          "failed": 1
+        }
+      },
+      "passed": 5,
+      "failed": 10,
+      "setup": 0
+    },
+    {
+      "side": "after",
+      "summary": "15 passed, 2 warnings in 3.15s",
+      "functions": {
+        "test_combat_interrupts_visible_target": {
+          "passed": 4
+        },
+        "test_partial_prompt_alone_does_not_interrupt": {
+          "passed": 5
+        },
+        "test_shared_frame_interval_and_clock_reset": {
+          "passed": 1
+        },
+        "test_damage_on_current_frame_interrupts_even_without_text": {
+          "passed": 1
+        },
+        "test_only_current_flash_interrupts_movement": {
+          "passed": 3
+        },
+        "test_level_receives_encounter_with_target_visible_throughout": {
+          "passed": 1
+        }
+      },
+      "passed": 15,
+      "failed": 0,
+      "setup": 0
+    }
+  ]
+}

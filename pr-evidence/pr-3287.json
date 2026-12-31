@@ -1,0 +1,100 @@
+{
+  "environment": "Windows / Python 3.11.18 / pytest / CPU OCR, offline or loopback only",
+  "comparison_note": "两版采用相同的配套测试。未通过数包含缺少新功能或接口的用例，不能按故障数理解。观察结果来自离线复现，专项输出来自下列测试文件。未运行游戏。",
+  "test_base": "d5a40f37c17394556d8c814c2a61c8e26edcf4fd",
+  "apply_patch": "比较主仓基线与 PR 提交，测试仓固定在配套 PR 提交。",
+  "host_pr": 3287,
+  "test_pr": 167,
+  "upstream_base": "0ceb9486f8d0c57d8ab8b6177e29f7a9f62a4809",
+  "host_patch": "4140400817edf2b94bbcea7def637899556d237d",
+  "test_patch": "420447ea62099525857c2b9685510d5dfb5f762f",
+  "topic": "迷失之地",
+  "question": "已经离开金牌销售，还会折返吗？",
+  "scenario": "将本层商人标为已访问，回放报告中的 24 张图。其中 22 张是靠近同一商人的画面。",
+  "observation": [
+    "22 张近景都触发交互",
+    "没有重复交互"
+  ],
+  "measurements": [
+    [
+      "近景再次交互",
+      "22 / 22",
+      "0 / 22"
+    ],
+    [
+      "把商人认成入口的框",
+      "8 个保留",
+      "8 个排除"
+    ]
+  ],
+  "pytest_arguments": [
+    "zzz-od-test/test/zzz_od/application/hollow_zero/lost_void/test_merchant_reentry.py"
+  ],
+  "fixture": "screens/迷失之地-大世界/金牌销售.webp",
+  "recorded_clicks": [
+    null,
+    null
+  ],
+  "results": [
+    {
+      "side": "before",
+      "summary": "4 failed, 7 passed, 2 warnings in 3.92s",
+      "functions": {
+        "test_decline_blood_then_enter_real_door": {
+          "failed": 1
+        },
+        "test_same_icon_before_first_visit": {
+          "failed": 1
+        },
+        "test_only_box_over_merchant_is_filtered": {
+          "failed": 2
+        },
+        "test_no_label_area_at_bottom_edge": {
+          "passed": 1
+        },
+        "test_unconfirmed_text_keeps_door": {
+          "passed": 4
+        },
+        "test_another_store_does_not_skip_salesman": {
+          "passed": 1
+        },
+        "test_restart_allows_visiting_again": {
+          "passed": 1
+        }
+      },
+      "passed": 7,
+      "failed": 4,
+      "setup": 0
+    },
+    {
+      "side": "after",
+      "summary": "11 passed, 2 warnings in 3.79s",
+      "functions": {
+        "test_decline_blood_then_enter_real_door": {
+          "passed": 1
+        },
+        "test_same_icon_before_first_visit": {
+          "passed": 1
+        },
+        "test_only_box_over_merchant_is_filtered": {
+          "passed": 2
+        },
+        "test_no_label_area_at_bottom_edge": {
+          "passed": 1
+        },
+        "test_unconfirmed_text_keeps_door": {
+          "passed": 4
+        },
+        "test_another_store_does_not_skip_salesman": {
+          "passed": 1
+        },
+        "test_restart_allows_visiting_again": {
+          "passed": 1
+        }
+      },
+      "passed": 11,
+      "failed": 0,
+      "setup": 0
+    }
+  ]
+}

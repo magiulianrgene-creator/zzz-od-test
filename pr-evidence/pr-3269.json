@@ -1,0 +1,80 @@
+{
+  "environment": "Windows / Python 3.11.18 / pytest / CPU OCR, offline or loopback only",
+  "comparison_note": "两版采用相同的配套测试。未通过数包含缺少新功能或接口的用例，不能按故障数理解。观察结果来自离线复现，专项输出来自下列测试文件。未运行游戏。",
+  "test_base": "d5a40f37c17394556d8c814c2a61c8e26edcf4fd",
+  "apply_patch": "在所列两仓基线上应用对应 PR 文件改动。",
+  "host_pr": 3269,
+  "test_pr": 152,
+  "upstream_base": "0ceb9486f8d0c57d8ab8b6177e29f7a9f62a4809",
+  "host_patch": "30742a1213cf37ea4ab547fe235c4121593df050",
+  "test_patch": "475983fd1499f1c26b1e72776ea10c929796e5f3",
+  "topic": "冷启动登录",
+  "question": "已到职工社区旧址，登录能结束吗？",
+  "scenario": "回放由一条龙拉起游戏后的登录画面，最后一张停在职工社区旧址。",
+  "observation": [
+    "反复点左上角返回",
+    "认出勘域，结束登录"
+  ],
+  "measurements": [
+    [
+      "职工社区旧址",
+      "达到 300 轮上限",
+      "成功到达大世界"
+    ],
+    [
+      "普通街区",
+      "正常结束",
+      "正常结束"
+    ]
+  ],
+  "pytest_arguments": [
+    "zzz-od-test/test/zzz_od/operation/enter_game/test_enter_game_flow.py"
+  ],
+  "fixture": "screens/大世界/勘域-职工社区旧址.webp",
+  "recorded_clicks": [
+    [
+      116,
+      51
+    ],
+    null
+  ],
+  "results": [
+    {
+      "side": "before",
+      "summary": "1 failed, 3 passed, 2 warnings in 15.92s",
+      "functions": {
+        "test_enter_game_reaches_big_world": {
+          "passed": 1,
+          "failed": 1
+        },
+        "test_on_click_in_region_gating": {
+          "passed": 1
+        },
+        "test_b_server_switches_and_restores_screenshot_method": {
+          "passed": 1
+        }
+      },
+      "passed": 3,
+      "failed": 1,
+      "setup": 0
+    },
+    {
+      "side": "after",
+      "summary": "4 passed, 2 warnings in 4.74s",
+      "functions": {
+        "test_enter_game_reaches_big_world": {
+          "passed": 2
+        },
+        "test_on_click_in_region_gating": {
+          "passed": 1
+        },
+        "test_b_server_switches_and_restores_screenshot_method": {
+          "passed": 1
+        }
+      },
+      "passed": 4,
+      "failed": 0,
+      "setup": 0
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "environment": "Windows / Python 3.11.18 / pytest / CPU OCR, offline or loopback only",
+  "comparison_note": "两版采用相同的配套测试。未通过数包含缺少新功能或接口的用例，不能按故障数理解。观察结果来自离线复现，专项输出来自下列测试文件。未运行游戏。",
+  "test_base": "d5a40f37c17394556d8c814c2a61c8e26edcf4fd",
+  "apply_patch": "比较主仓基线与 PR 提交，测试仓固定在配套 PR 提交。",
+  "host_pr": 3279,
+  "test_pr": 159,
+  "upstream_base": "0ceb9486f8d0c57d8ab8b6177e29f7a9f62a4809",
+  "host_patch": "90f228aefa3d16447b0d8013e25c3ee416c4f2f5",
+  "test_patch": "a4ce0d80a56581bd82ab36571a94179242cc6543",
+  "topic": "迷失之地",
+  "question": "已经站在休憩调息入口前，下一层是什么？",
+  "scenario": "用存档图模拟角色一开始就能交互。按照问题日志设置入口位置、大小和名称。",
+  "observation": [
+    "丢失了入口名称",
+    "保留休憩调息"
+  ],
+  "measurements": [
+    [
+      "模拟识别的入口",
+      "休憩调息",
+      "休憩调息"
+    ],
+    [
+      "第一帧可以交互",
+      "是",
+      "是"
+    ],
+    [
+      "交给下一层的类型",
+      "入口",
+      "休憩调息"
+    ]
+  ],
+  "pytest_arguments": [
+    "zzz-od-test/test/zzz_od/application/hollow_zero/lost_void/test_entry_arrival.py"
+  ],
+  "fixture": "",
+  "recorded_clicks": null,
+  "results": [
+    {
+      "side": "before",
+      "summary": "7 failed, 6 passed, 2 warnings in 3.90s",
+      "functions": {
+        "test_rest_type_reaches_next_level": {
+          "failed": 1
+        },
+        "test_arrival_before_first_move": {
+          "failed": 3
+        },
+        "test_arrival_keeps_tracked_name": {
+          "passed": 1
+        },
+        "test_arrival_uses_entry_priority": {
+          "failed": 1
+        },
+        "test_arrival_uses_leftmost_type_of_selected_entry": {
+          "failed": 1
+        },
+        "test_arrival_near_npc": {
+          "passed": 2
+        },
+        "test_arrival_excludes_distant_high_priority_entry": {
+          "failed": 1
+        },
+        "test_no_button_does_not_record_entry": {
+          "passed": 1
+        },
+        "test_arrival_respects_ignore_list": {
+          "passed": 1
+        },
+        "test_npc_button_has_no_entry_name": {
+          "passed": 1
+        }
+      },
+      "passed": 6,
+      "failed": 7,
+      "setup": 0
+    },
+    {
+      "side": "after",
+      "summary": "13 passed, 2 warnings in 3.29s",
+      "functions": {
+        "test_rest_type_reaches_next_level": {
+          "passed": 1
+        },
+        "test_arrival_before_first_move": {
+          "passed": 3
+        },
+        "test_arrival_keeps_tracked_name": {
+          "passed": 1
+        },
+        "test_arrival_uses_entry_priority": {
+          "passed": 1
+        },
+        "test_arrival_uses_leftmost_type_of_selected_entry": {
+          "passed": 1
+        },
+        "test_arrival_near_npc": {
+          "passed": 2
+        },
+        "test_arrival_excludes_distant_high_priority_entry": {
+          "passed": 1
+        },
+        "test_no_button_does_not_record_entry": {
+          "passed": 1
+        },
+        "test_arrival_respects_ignore_list": {
+          "passed": 1
+        },
+        "test_npc_button_has_no_entry_name": {
+          "passed": 1
+        }
+      },
+      "passed": 13,
+      "failed": 0,
+      "setup": 0
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "environment": "Windows / Python 3.11.18 / pytest / CPU OCR, offline or loopback only",
+  "comparison_note": "两版采用相同的配套测试。未通过数包含缺少新功能或接口的用例，不能按故障数理解。观察结果来自离线复现，专项输出来自下列测试文件。未运行游戏。",
+  "test_base": "d5a40f37c17394556d8c814c2a61c8e26edcf4fd",
+  "apply_patch": "比较主仓基线与 PR 提交，测试仓固定在配套 PR 提交。",
+  "host_pr": 3276,
+  "test_pr": 156,
+  "upstream_base": "0ceb9486f8d0c57d8ab8b6177e29f7a9f62a4809",
+  "host_patch": "0b56622ecb7fede67a8a7a4e2464324e5fb5e67b",
+  "test_patch": "1e2303a71fde91627337778bed97158231802f5d",
+  "topic": "游戏更新",
+  "question": "已打开游戏，弹出更新提示后会点哪里？",
+  "scenario": "从已打开的窗口开始。画面显示「游戏数据已更新，请重新登录」，记录第一次点击。",
+  "observation": [
+    "反复点左上角",
+    "点确定，重新登录"
+  ],
+  "measurements": [
+    [
+      "首次点击",
+      "返回 (116, 51)",
+      "确定 (979, 653)"
+    ],
+    [
+      "四种弹窗时机",
+      "2 种回到大世界",
+      "4 种回到大世界"
+    ]
+  ],
+  "pytest_arguments": [
+    "zzz-od-test/test/zzz_od/operation/enter_game/test_enter_game_flow.py"
+  ],
+  "fixture": "screens/打开游戏/游戏数据更新.webp",
+  "recorded_clicks": [
+    null,
+    [
+      979,
+      653
+    ]
+  ],
+  "results": [
+    {
+      "side": "before",
+      "summary": "6 failed, 8 passed, 2 warnings in 15.86s",
+      "functions": {
+        "test_enter_game_reaches_big_world": {
+          "passed": 1
+        },
+        "test_relogin_after_data_update": {
+          "failed": 2,
+          "passed": 2
+        },
+        "test_incomplete_update_dialog_does_not_confirm": {
+          "passed": 3,
+          "failed": 1
+        },
+        "test_relogin_respects_remaining_timeout": {
+          "failed": 3
+        },
+        "test_on_click_in_region_gating": {
+          "passed": 1
+        },
+        "test_b_server_switches_and_restores_screenshot_method": {
+          "passed": 1
+        }
+      },
+      "passed": 8,
+      "failed": 6,
+      "setup": 0
+    },
+    {
+      "side": "after",
+      "summary": "14 passed, 2 warnings in 6.29s",
+      "functions": {
+        "test_enter_game_reaches_big_world": {
+          "passed": 1
+        },
+        "test_relogin_after_data_update": {
+          "passed": 4
+        },
+        "test_incomplete_update_dialog_does_not_confirm": {
+          "passed": 4
+        },
+        "test_relogin_respects_remaining_timeout": {
+          "passed": 3
+        },
+        "test_on_click_in_region_gating": {
+          "passed": 1
+        },
+        "test_b_server_switches_and_restores_screenshot_method": {
+          "passed": 1
+        }
+      },
+      "passed": 14,
+      "failed": 0,
+      "setup": 0
+    }
+  ]
+}
