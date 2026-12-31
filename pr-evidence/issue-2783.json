@@ -1,0 +1,881 @@
+{
+  "issue": 2783,
+  "summary": "大壮战斗结束后，连续看到感叹号时能交还移动流程。",
+  "live_game": false,
+  "baseline": "0ceb9486f8d0c57d8ab8b6177e29f7a9f62a4809",
+  "tested_commit": "29ade85355b06c253a4386c5ed20e6f41e19d0f9",
+  "test_commit": "07438ca08f634d5592512e49a588cc4731413f1f",
+  "platform": "Windows",
+  "python": "3.11.18",
+  "model": "yolov26n-736-lost-void-det-20260630",
+  "device": "CPU",
+  "method": [
+    "原图来自主仓 #2783，测试仓归档图为 1920 × 1080 打码 WebP。各自按模拟时间戳重复 10 次，并非实机连续十帧。",
+    "control-0 至 control-2 来自主仓 #2807，battle 为测试仓战斗画面默认图。静态截图均在偶遇事件分支回放。",
+    "使用真实目标检测、画面模板与文字识别。依据普攻键模拟战斗状态，拦截停战和移动执行，仅记录交给移动流程的目标。独立战斗子流程只返回状态，由外层决定是否停战。",
+    "另有可重复的单元回归使用固定模型输出与真实画面模板，含入口、偶遇事件、阵亡、前往下一区域、普通战斗和首领战。",
+    "未验证镜头外没有感叹号时的脱战、实际移动和后续交互。"
+  ],
+  "tests": {
+    "before": {
+      "failed": 4,
+      "passed": 20,
+      "warnings": 2
+    },
+    "after": {
+      "passed": 24,
+      "warnings": 2
+    },
+    "lost_void_and_battle_including_new_tests": {
+      "passed": 178,
+      "skipped": 3,
+      "warnings": 2
+    },
+    "skipped": [
+      "血量商店",
+      "选1武备",
+      "战术棱镜分支"
+    ],
+    "skip_reason": "缺少相应存档图",
+    "static_checks": "Ruff and git diff --check passed"
+  },
+  "unchanged_flow_graphs": [
+    "application.hollow_zero.lost_void.operation.lost_void_run_level.LostVoidRunLevel 18 38 c32d88aa290cd9081dd0",
+    "operation.battle.lost_void.LostVoidBattleOp 4 3 9ee78da407d4bd0b3816"
+  ],
+  "replay": [
+    {
+      "sample": "raw",
+      "sha256": "6ec369ea395467783f5d81be604e634feaeaa98c254ca34667bf64af4929a68d",
+      "overworld": true,
+      "attack": true,
+      "next_hint": false,
+      "objects": [
+        [
+          "0000-感叹号",
+          0.890343,
+          [
+            1354,
+            268,
+            1407,
+            319
+          ]
+        ]
+      ],
+      "before": {
+        "LostVoidRunLevel": {
+          "ten_checks": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "targets_per_check": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "detector_calls": 10,
+          "stop_calls": 0,
+          "movement_target": null
+        },
+        "LostVoidBattleOp": {
+          "ten_checks": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "targets_per_check": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "detector_calls": 10,
+          "stop_calls": 0,
+          "movement_target": null
+        }
+      },
+      "after": {
+        "LostVoidRunLevel": {
+          "ten_checks": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "识别需移动交互"
+          ],
+          "targets_per_check": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "detector_calls": 10,
+          "stop_calls": 1,
+          "movement_target": "0000-感叹号"
+        },
+        "LostVoidBattleOp": {
+          "ten_checks": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "需要移动"
+          ],
+          "targets_per_check": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "detector_calls": 10,
+          "stop_calls": 0,
+          "movement_target": null
+        }
+      }
+    },
+    {
+      "sample": "webp",
+      "sha256": "ce47951f43be79634612afa44904f7e8391ddd198c3c57701f9120473f3e40f1",
+      "overworld": true,
+      "attack": true,
+      "next_hint": false,
+      "objects": [
+        [
+          "0000-感叹号",
+          0.889489,
+          [
+            1354,
+            268,
+            1407,
+            319
+          ]
+        ]
+      ],
+      "before": {
+        "LostVoidRunLevel": {
+          "ten_checks": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "targets_per_check": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "detector_calls": 10,
+          "stop_calls": 0,
+          "movement_target": null
+        },
+        "LostVoidBattleOp": {
+          "ten_checks": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "targets_per_check": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "detector_calls": 10,
+          "stop_calls": 0,
+          "movement_target": null
+        }
+      },
+      "after": {
+        "LostVoidRunLevel": {
+          "ten_checks": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "识别需移动交互"
+          ],
+          "targets_per_check": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "detector_calls": 10,
+          "stop_calls": 1,
+          "movement_target": "0000-感叹号"
+        },
+        "LostVoidBattleOp": {
+          "ten_checks": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "需要移动"
+          ],
+          "targets_per_check": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "detector_calls": 10,
+          "stop_calls": 0,
+          "movement_target": null
+        }
+      }
+    },
+    {
+      "sample": "control-0",
+      "sha256": "f70ecace071112bea2e02263ce7e54e9534e501dfa71858e8c99fd48881e9bc9",
+      "overworld": true,
+      "attack": true,
+      "next_hint": false,
+      "objects": [
+        [
+          "0000-感叹号",
+          0.909966,
+          [
+            1024,
+            364,
+            1077,
+            417
+          ]
+        ]
+      ],
+      "before": {
+        "LostVoidRunLevel": {
+          "ten_checks": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "识别需移动交互"
+          ],
+          "targets_per_check": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "detector_calls": 10,
+          "stop_calls": 1,
+          "movement_target": "0000-感叹号"
+        },
+        "LostVoidBattleOp": {
+          "ten_checks": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "需要移动"
+          ],
+          "targets_per_check": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "detector_calls": 10,
+          "stop_calls": 0,
+          "movement_target": null
+        }
+      },
+      "after": {
+        "LostVoidRunLevel": {
+          "ten_checks": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "识别需移动交互"
+          ],
+          "targets_per_check": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "detector_calls": 10,
+          "stop_calls": 1,
+          "movement_target": "0000-感叹号"
+        },
+        "LostVoidBattleOp": {
+          "ten_checks": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "需要移动"
+          ],
+          "targets_per_check": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "detector_calls": 10,
+          "stop_calls": 0,
+          "movement_target": null
+        }
+      }
+    },
+    {
+      "sample": "control-1",
+      "sha256": "875f298e58505197bc42084174f68b4275419824e3ffe896cb2fc874a5cff7df",
+      "overworld": true,
+      "attack": true,
+      "next_hint": false,
+      "objects": [
+        [
+          "0000-感叹号",
+          0.905661,
+          [
+            849,
+            406,
+            902,
+            458
+          ]
+        ]
+      ],
+      "before": {
+        "LostVoidRunLevel": {
+          "ten_checks": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "识别需移动交互"
+          ],
+          "targets_per_check": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "detector_calls": 10,
+          "stop_calls": 1,
+          "movement_target": "0000-感叹号"
+        },
+        "LostVoidBattleOp": {
+          "ten_checks": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "需要移动"
+          ],
+          "targets_per_check": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "detector_calls": 10,
+          "stop_calls": 0,
+          "movement_target": null
+        }
+      },
+      "after": {
+        "LostVoidRunLevel": {
+          "ten_checks": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "识别需移动交互"
+          ],
+          "targets_per_check": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "detector_calls": 10,
+          "stop_calls": 1,
+          "movement_target": "0000-感叹号"
+        },
+        "LostVoidBattleOp": {
+          "ten_checks": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "需要移动"
+          ],
+          "targets_per_check": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "detector_calls": 10,
+          "stop_calls": 0,
+          "movement_target": null
+        }
+      }
+    },
+    {
+      "sample": "control-2",
+      "sha256": "67385df93e9bdc25f23bddf6ce0fd9363552c48b523f4bccfca0951a382daa3d",
+      "overworld": true,
+      "attack": true,
+      "next_hint": false,
+      "objects": [],
+      "before": {
+        "LostVoidRunLevel": {
+          "ten_checks": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "targets_per_check": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "detector_calls": 10,
+          "stop_calls": 0,
+          "movement_target": null
+        },
+        "LostVoidBattleOp": {
+          "ten_checks": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "targets_per_check": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "detector_calls": 10,
+          "stop_calls": 0,
+          "movement_target": null
+        }
+      },
+      "after": {
+        "LostVoidRunLevel": {
+          "ten_checks": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "targets_per_check": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "detector_calls": 10,
+          "stop_calls": 0,
+          "movement_target": null
+        },
+        "LostVoidBattleOp": {
+          "ten_checks": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "targets_per_check": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "detector_calls": 10,
+          "stop_calls": 0,
+          "movement_target": null
+        }
+      }
+    },
+    {
+      "sample": "battle",
+      "sha256": "0ca64fed498ca93a6ed00838ffc130349ed89101fe9459daf7540ed1a3217616",
+      "overworld": false,
+      "attack": true,
+      "next_hint": false,
+      "objects": [
+        [
+          "0001-距离",
+          0.764172,
+          [
+            1280,
+            387,
+            1325,
+            432
+          ]
+        ],
+        [
+          "0001-距离",
+          0.686728,
+          [
+            653,
+            376,
+            699,
+            422
+          ]
+        ]
+      ],
+      "before": {
+        "LostVoidRunLevel": {
+          "ten_checks": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "targets_per_check": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "detector_calls": 10,
+          "stop_calls": 0,
+          "movement_target": null
+        },
+        "LostVoidBattleOp": {
+          "ten_checks": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "targets_per_check": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "detector_calls": 10,
+          "stop_calls": 0,
+          "movement_target": null
+        }
+      },
+      "after": {
+        "LostVoidRunLevel": {
+          "ten_checks": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "targets_per_check": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "detector_calls": 10,
+          "stop_calls": 0,
+          "movement_target": null
+        },
+        "LostVoidBattleOp": {
+          "ten_checks": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "targets_per_check": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "detector_calls": 10,
+          "stop_calls": 0,
+          "movement_target": null
+        }
+      }
+    }
+  ]
+}
